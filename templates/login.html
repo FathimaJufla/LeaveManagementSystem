@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Leave Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+
+    <nav class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-3">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdf1WSvqQCl-5FZ2ryYusEzAe0_j-LgNJgcw&s" alt="logo" class="h-10 w-10 rounded-full">
+                    <span class="text-xl font-bold text-blue-700">Leave Management System</span>
+                </div>
+                <div class="flex items-center gap-6">
+
+                    <div class="relative group">
+                        <button class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 focus:outline-none">Student</button>
+                        <div class="absolute right-0 mt-2 w-40 bg-white border rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10">
+                            <a href="/student/login/" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Login</a>
+                            <a href="/student/register/" class="block px-4 py-2 hover:bg-blue-50 text-gray-700">Sign Up</a>
+                        </div>
+                    </div>
+
+                    <div class="relative group">
+                        <button class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 focus:outline-none">Teacher</button>
+                        <div class="absolute right-0 mt-2 w-40 bg-white border rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10">
+                            <a href="/teacher/login/" class="block px-4 py-2 hover:bg-green-50 text-gray-700">Login</a>
+                            <a href="/teacher/register/" class="block px-4 py-2 hover:bg-green-50 text-gray-700">Sign Up</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    {% if error %}
+    <div class="max-w-md mx-auto mt-4 px-4">
+        <p class="text-red-600 text-sm">{{ error }}</p>
+    </div>
+    {% endif %}
+
+    <main class="flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full bg-white p-8 rounded-lg shadow">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Sign in to your account</h2>
+
+            <form method="post" action="" class="space-y-4">
+                {% csrf_token %}
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                    <input id="email" name="email" type="email" required placeholder="Enter your email" class="mt-1 block w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <input id="password" name="password" type="password" required placeholder="Enter your password" class="mt-1 block w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                </div>
+
+                <div>
+                    <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none">Sign in</button>
+                </div>
+            </form>
+
+        </div>
+    </main>
+</body>
+</html>
